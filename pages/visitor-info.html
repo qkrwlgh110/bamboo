@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>관람안내 - 담양 죽녹원</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin: 24px 0;
+    }
+
+    .hours-card {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hours-card-header {
+      padding: 18px 24px;
+      font-size: 16px;
+      font-weight: 700;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hours-card.summer .hours-card-header { background: linear-gradient(135deg, #2d6b1e, #4a9c3f); }
+    .hours-card.winter .hours-card-header { background: linear-gradient(135deg, #1e3d5c, #2d5c8a); }
+
+    .hours-card-body {
+      padding: 20px 24px;
+      background: white;
+      border: 1px solid #e8e8e8;
+      border-top: none;
+    }
+
+    .hours-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f5f5f5;
+    }
+
+    .hours-item:last-child { border-bottom: none; }
+
+    .hours-label { font-size: 14px; color: var(--text-mid); }
+    .hours-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .hours-value.sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-light);
+    }
+
+    .fee-note {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 6px;
+    }
+
+    .facilities-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .facility-detail-card {
+      border: 1px solid var(--green-border);
+      border-radius: 8px;
+      padding: 22px 18px;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .facility-detail-card:hover {
+      background: var(--green-pale);
+      border-color: var(--green-main);
+    }
+
+    .facility-detail-card .icon { font-size: 32px; margin-bottom: 10px; }
+    .facility-detail-card h4 { font-size: 15px; font-weight: 700; color: var(--green-dark); margin-bottom: 8px; }
+    .facility-detail-card p { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+
+    @media (max-width: 768px) {
+      .hours-grid { grid-template-columns: 1fr; }
+      .facilities-list { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .facilities-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container">
+      <ul class="top-links">
+        <li><a href="#">담양군청</a></li>
+        <li><a href="#">열린군수실</a></li>
+        <li><a href="#">담양군의회</a></li>
+        <li><a href="#">문화관광</a></li>
+        <li><a href="#">통합예약</a></li>
+        <li><a href="#">보건소</a></li>
+      </ul>
+      <ul class="top-utils">
+        <li><a href="#">로그인</a></li>
+        <li><a href="#">회원가입</a></li>
+        <li><a href="#" class="lang-btn">English</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">
+          <a href="../index.html">
+            <span class="logo-icon">🎋</span>
+            <div class="logo-text">
+              <span class="logo-main">담양 죽녹원</span>
+              <span class="logo-sub">Damyang Juknokwon</span>
+            </div>
+          </a>
+        </div>
+        <nav class="main-nav">
+          <ul class="nav-list">
+            <li class="nav-item has-dropdown">
+              <a href="introduction.html">죽녹원소개</a>
+              <ul class="dropdown">
+                <li><a href="introduction.html">죽녹원 소개</a></li>
+                <li><a href="introduction.html#history">연혁</a></li>
+                <li><a href="introduction.html#map">오시는 길</a></li>
+              </ul>
+            </li>
+            <li class="nav-item has-dropdown active">
+              <a href="visitor-info.html">관람안내</a>
+              <ul class="dropdown">
+                <li><a href="visitor-info.html">이용안내</a></li>
+                <li><a href="trails.html">죽녹원 8길</a></li>
+                <li><a href="visitor-info.html#facilities">시설안내</a></li>
+              </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+              <a href="cultural-village.html">시가문화촌</a>
+              <ul class="dropdown">
+                <li><a href="cultural-village.html">시가문화촌 소개</a></li>
+                <li><a href="cultural-village.html#pavilions">정자 안내</a></li>
+              </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+              <a href="hanok.html">한옥숙박</a>
+              <ul class="dropdown">
+                <li><a href="hanok.html">객실정보</a></li>
+                <li><a href="hanok.html#reservation">온라인예약</a></li>
+              </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+              <a href="notice.html">알림마당</a>
+              <ul class="dropdown">
+                <li><a href="notice.html">공지사항</a></li>
+                <li><a href="notice.html#gallery">갤러리</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="introduction.html">죽녹원소개</a></li>
+      <li><a href="visitor-info.html">관람안내</a></li>
+      <li><a href="trails.html">죽녹원 8길</a></li>
+      <li><a href="cultural-village.html">시가문화촌</a></li>
+      <li><a href="hanok.html">한옥숙박</a></li>
+      <li><a href="notice.html">알림마당</a></li>
+    </ul>
+  </div>
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="page-hero-content">
+        <div class="breadcrumb">
+          <a href="../index.html">홈</a>
+          <span>›</span>
+          <span>관람안내</span>
+          <span>›</span>
+          <span>이용안내</span>
+        </div>
+        <h1>관람안내</h1>
+        <p>죽녹원 이용을 위한 안내 정보입니다</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-body">
+    <div class="container">
+      <div class="page-layout">
+
+        <nav class="side-nav">
+          <div class="side-nav-title">관람안내</div>
+          <ul>
+            <li class="active"><a href="visitor-info.html">이용안내</a></li>
+            <li><a href="trails.html">죽녹원 8길</a></li>
+            <li><a href="#facilities">시설안내</a></li>
+          </ul>
+        </nav>
+
+        <div class="content-area">
+          <h2>이용안내</h2>
+
+          <h3>운영 시간</h3>
+          <div class="hours-grid">
+            <div class="hours-card summer">
+              <div class="hours-card-header">
+                <span>☀️</span> 하절기 운영 (3월 ~ 10월)
+              </div>
+              <div class="hours-card-body">
+                <div class="hours-item">
+                  <span class="hours-label">운영 시간</span>
+                  <span class="hours-value">09:00 ~ 19:00</span>
+                </div>
+                <div class="hours-item">
+                  <span class="hours-label">입장 마감</span>
+                  <span class="hours-value">18:00</span>
+                </div>
+                <div class="hours-item">
+                  <span class="hours-label">야간 관람</span>
+                  <span class="hours-value">운영</span>
+                </div>
+              </div>
+            </div>
+            <div class="hours-card winter">
+              <div class="hours-card-header">
+                <span>❄️</span> 동절기 운영 (11월 ~ 2월)
+              </div>
+              <div class="hours-card-body">
+                <div class="hours-item">
+                  <span class="hours-label">운영 시간</span>
+                  <span class="hours-value">09:00 ~ 18:00</span>
+                </div>
+                <div class="hours-item">
+                  <span class="hours-label">입장 마감</span>
+                  <span class="hours-value">17:30</span>
+                </div>
+                <div class="hours-item">
+                  <span class="hours-label">휴관일</span>
+                  <span class="hours-value">연중무휴</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3>입장료 안내</h3>
+          <table class="fee-table">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>개인</th>
+                <th>단체 (20인 이상)</th>
+                <th>비고</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>성인</strong> (19세~64세)</td>
+                <td><strong>3,000원</strong></td>
+                <td>2,400원</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td><strong>청소년</strong> (중·고등학생)</td>
+                <td><strong>1,500원</strong></td>
+                <td>1,200원</td>
+                <td>학생증 제시</td>
+              </tr>
+              <tr>
+                <td><strong>어린이</strong> (8세~13세)</td>
+                <td><strong>1,000원</strong></td>
+                <td>800원</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td><strong>무료</strong></td>
+                <td colspan="2" class="free"><strong>무료 입장</strong></td>
+                <td>7세 이하, 65세 이상, 장애인, 국가유공자</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="fee-note">※ 담양군민은 별도 할인 혜택이 있습니다. 신분증 지참 후 매표소에서 확인하세요.</p>
+          <p class="fee-note">※ 단체 관람은 사전 예약을 권장합니다. (061-380-2680)</p>
+
+          <h3>관람 수칙</h3>
+          <div style="background:white; border:1px solid var(--green-border); border-radius:8px; padding:24px; margin-top:16px;">
+            <ul style="list-style:none; padding:0;">
+              <li style="padding:10px 0; border-bottom:1px solid #f5f5f5; font-size:14px; color:var(--text-mid); display:flex; gap:12px; align-items:flex-start;">
+                <span style="color:var(--green-main); font-weight:700; flex-shrink:0;">✔</span>
+                대나무에 낙서하거나 훼손하는 행위를 금지합니다.
+              </li>
+              <li style="padding:10px 0; border-bottom:1px solid #f5f5f5; font-size:14px; color:var(--text-mid); display:flex; gap:12px; align-items:flex-start;">
+                <span style="color:var(--green-main); font-weight:700; flex-shrink:0;">✔</span>
+                산책로 이외의 대나무숲 내 진입을 금지합니다.
+              </li>
+              <li style="padding:10px 0; border-bottom:1px solid #f5f5f5; font-size:14px; color:var(--text-mid); display:flex; gap:12px; align-items:flex-start;">
+                <span style="color:var(--green-main); font-weight:700; flex-shrink:0;">✔</span>
+                쓰레기는 반드시 지정된 쓰레기통에 버려주세요.
+              </li>
+              <li style="padding:10px 0; border-bottom:1px solid #f5f5f5; font-size:14px; color:var(--text-mid); display:flex; gap:12px; align-items:flex-start;">
+                <span style="color:var(--green-main); font-weight:700; flex-shrink:0;">✔</span>
+                애완동물은 목줄 착용 후 입장 가능합니다. (대형견 제외)
+              </li>
+              <li style="padding:10px 0; font-size:14px; color:var(--text-mid); display:flex; gap:12px; align-items:flex-start;">
+                <span style="color:var(--green-main); font-weight:700; flex-shrink:0;">✔</span>
+                음주 후 입장을 삼가주시고, 음식물 섭취는 지정된 구역에서만 가능합니다.
+              </li>
+            </ul>
+          </div>
+
+          <h3 id="facilities">시설 안내</h3>
+          <div class="facilities-list">
+            <div class="facility-detail-card">
+              <div class="icon">🏛️</div>
+              <h4>생태전시관</h4>
+              <p>대나무의 생태, 역사, 활용법을 전시하는 교육 공간. 어린이 체험 프로그램 운영.</p>
+            </div>
+            <div class="facility-detail-card">
+              <div class="icon">💧</div>
+              <h4>인공폭포</h4>
+              <p>대나무숲 속에 조성된 시원한 인공폭포. 여름철 특히 인기 있는 포토존.</p>
+            </div>
+            <div class="facility-detail-card">
+              <div class="icon">🌊</div>
+              <h4>생태연못</h4>
+              <p>다양한 수생식물과 물고기가 서식하는 자연형 연못. 자연 생태 학습 공간.</p>
+            </div>
+            <div class="facility-detail-card">
+              <div class="icon">🎭</div>
+              <h4>야외공연장</h4>
+              <p>대나무숲을 배경으로 각종 공연, 문화행사, 지역 축제가 개최되는 공간.</p>
+            </div>
+            <div class="facility-detail-card">
+              <div class="icon">☕</div>
+              <h4>죽로차 찻집</h4>
+              <p>대숲의 정취 속에서 전통 죽로차와 다과를 즐길 수 있는 전통 찻집.</p>
+            </div>
+            <div class="facility-detail-card">
+              <div class="icon">🏮</div>
+              <h4>야간 조명</h4>
+              <p>대숲 곳곳에 설치된 조명으로 밤에도 신비롭고 아름다운 산책 가능.</p>
+            </div>
+            <div class="facility-detail-card">
+              <div class="icon">🪑</div>
+              <h4>쉼터 및 정자</h4>
+              <p>산책로 곳곳에 마련된 대나무 정자와 벤치에서 편안하게 휴식.</p>
+            </div>
+            <div class="facility-detail-card">
+              <div class="icon">📷</div>
+              <h4>포토존</h4>
+              <p>죽녹원 곳곳에 마련된 특색 있는 사진 촬영 포인트.</p>
+            </div>
+            <div class="facility-detail-card">
+              <div class="icon">🚻</div>
+              <h4>편의시설</h4>
+              <p>화장실, 수유실, 장애인 편의시설, 물품보관소 등 기본 편의시설 완비.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="related-sites">
+    <div class="container">
+      <span class="related-label">관련사이트</span>
+      <div class="related-links">
+        <a href="#">담양군청</a>
+        <a href="#">담양 문화관광</a>
+        <a href="#">전남관광</a>
+        <a href="#">한국관광공사</a>
+        <a href="#">담양군 에코센터</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo-col">
+          <div class="footer-logo">
+            <span class="logo-icon">🎋</span>
+            <div>
+              <strong>담양 죽녹원</strong>
+              <span>Damyang Juknokwon</span>
+            </div>
+          </div>
+          <p class="footer-desc">전라남도 담양군이 조성한 16만㎡의 울창한 대나무 정원으로 2003년 5월 개원하였습니다.</p>
+        </div>
+        <div class="footer-nav-col">
+          <h4>죽녹원 안내</h4>
+          <ul>
+            <li><a href="introduction.html">죽녹원 소개</a></li>
+            <li><a href="visitor-info.html">이용안내</a></li>
+            <li><a href="trails.html">죽녹원 8길</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <h4>문화 &amp; 숙박</h4>
+          <ul>
+            <li><a href="cultural-village.html">시가문화촌</a></li>
+            <li><a href="hanok.html">한옥숙박</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact-col">
+          <h4>오시는 길</h4>
+          <address>
+            <p>📍 <strong>정문</strong><br>전라남도 담양군 담양읍 죽녹원로 119</p>
+            <p>📞 061-380-2680, 2690</p>
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-links">
+          <a href="#">개인정보처리방침</a>
+          <a href="#">저작권정책</a>
+          <a href="#">이메일무단수집거부</a>
+          <a href="#">사이트맵</a>
+        </div>
+        <p class="copyright">Copyright © 담양군청 죽녹원. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

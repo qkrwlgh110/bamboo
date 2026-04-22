@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>담양 죽녹원 - Damyang Juknokwon</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- 상단 퀵 링크 바 -->
+  <div class="top-bar">
+    <div class="container">
+      <ul class="top-links">
+        <li><a href="#">담양군청</a></li>
+        <li><a href="#">열린군수실</a></li>
+        <li><a href="#">담양군의회</a></li>
+        <li><a href="#">문화관광</a></li>
+        <li><a href="#">통합예약</a></li>
+        <li><a href="#">보건소</a></li>
+      </ul>
+      <ul class="top-utils">
+        <li><a href="#">로그인</a></li>
+        <li><a href="#">회원가입</a></li>
+        <li><a href="#" class="lang-btn">English</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 헤더 -->
+  <header class="main-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">
+          <a href="index.html">
+            <span class="logo-icon">🎋</span>
+            <div class="logo-text">
+              <span class="logo-main">담양 죽녹원</span>
+              <span class="logo-sub">Damyang Juknokwon</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- 메인 네비게이션 -->
+        <nav class="main-nav">
+          <ul class="nav-list">
+            <li class="nav-item has-dropdown">
+              <a href="pages/introduction.html">죽녹원소개</a>
+              <ul class="dropdown">
+                <li><a href="pages/introduction.html">죽녹원 소개</a></li>
+                <li><a href="pages/introduction.html#history">연혁</a></li>
+                <li><a href="pages/introduction.html#map">오시는 길</a></li>
+              </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+              <a href="pages/visitor-info.html">관람안내</a>
+              <ul class="dropdown">
+                <li><a href="pages/visitor-info.html">이용안내</a></li>
+                <li><a href="pages/trails.html">죽녹원 8길</a></li>
+                <li><a href="pages/visitor-info.html#facilities">시설안내</a></li>
+              </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+              <a href="pages/cultural-village.html">시가문화촌</a>
+              <ul class="dropdown">
+                <li><a href="pages/cultural-village.html">시가문화촌 소개</a></li>
+                <li><a href="pages/cultural-village.html#pavilions">정자 안내</a></li>
+              </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+              <a href="pages/hanok.html">한옥숙박</a>
+              <ul class="dropdown">
+                <li><a href="pages/hanok.html">객실정보</a></li>
+                <li><a href="pages/hanok.html#reservation">온라인예약</a></li>
+                <li><a href="pages/hanok.html#guide">이용안내</a></li>
+              </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+              <a href="pages/notice.html">알림마당</a>
+              <ul class="dropdown">
+                <li><a href="pages/notice.html">공지사항</a></li>
+                <li><a href="pages/notice.html#gallery">갤러리</a></li>
+                <li><a href="pages/notice.html#press">보도자료</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 모바일 메뉴 -->
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="pages/introduction.html">죽녹원소개</a></li>
+      <li><a href="pages/visitor-info.html">관람안내</a></li>
+      <li><a href="pages/trails.html">죽녹원 8길</a></li>
+      <li><a href="pages/cultural-village.html">시가문화촌</a></li>
+      <li><a href="pages/hanok.html">한옥숙박</a></li>
+      <li><a href="pages/notice.html">알림마당</a></li>
+    </ul>
+  </div>
+
+  <!-- 히어로 슬라이더 -->
+  <section class="hero-slider">
+    <div class="slide active" style="background: linear-gradient(135deg, #0a2e0a 0%, #1a5c1a 50%, #2d7a2d 100%);">
+      <div class="slide-content">
+        <p class="slide-sub">전라남도 담양</p>
+        <h1 class="slide-title">죽녹원</h1>
+        <p class="slide-desc">16만㎡의 울창한 대나무 숲 속으로<br>자연의 치유를 경험하세요</p>
+        <a href="pages/visitor-info.html" class="btn-primary">관람안내 보기</a>
+      </div>
+      <div class="slide-bamboo">
+        <div class="bamboo-forest">
+          <div class="bamboo-col">
+            <div class="bamboo-stalk" style="height:340px; left:10%; animation-delay:0s;"></div>
+            <div class="bamboo-stalk" style="height:290px; left:25%; animation-delay:0.3s;"></div>
+            <div class="bamboo-stalk" style="height:370px; left:40%; animation-delay:0.6s;"></div>
+            <div class="bamboo-stalk" style="height:310px; left:55%; animation-delay:0.2s;"></div>
+            <div class="bamboo-stalk" style="height:360px; left:70%; animation-delay:0.5s;"></div>
+            <div class="bamboo-stalk" style="height:285px; left:82%; animation-delay:0.8s;"></div>
+            <div class="bamboo-stalk" style="height:395px; left:92%; animation-delay:0.1s;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" style="background: linear-gradient(135deg, #0d1f0d 0%, #1e4d1e 50%, #2a6b2a 100%);">
+      <div class="slide-content">
+        <p class="slide-sub">담양의 자랑</p>
+        <h1 class="slide-title">대나무숲 산책</h1>
+        <p class="slide-desc">8가지 테마의 산책로에서<br>죽림욕의 특별한 힐링을 느껴보세요</p>
+        <a href="pages/trails.html" class="btn-primary">죽녹원 8길 보기</a>
+      </div>
+      <div class="slide-bamboo">
+        <div class="bamboo-forest">
+          <div class="bamboo-col">
+            <div class="bamboo-stalk dark" style="height:320px; left:8%; animation-delay:0.1s;"></div>
+            <div class="bamboo-stalk dark" style="height:380px; left:20%; animation-delay:0.4s;"></div>
+            <div class="bamboo-stalk dark" style="height:300px; left:35%; animation-delay:0.7s;"></div>
+            <div class="bamboo-stalk dark" style="height:355px; left:50%; animation-delay:0.2s;"></div>
+            <div class="bamboo-stalk dark" style="height:315px; left:65%; animation-delay:0.6s;"></div>
+            <div class="bamboo-stalk dark" style="height:370px; left:78%; animation-delay:0.9s;"></div>
+            <div class="bamboo-stalk dark" style="height:290px; left:90%; animation-delay:0.3s;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" style="background: linear-gradient(135deg, #0f2b0f 0%, #204d20 50%, #336633 100%);">
+      <div class="slide-content">
+        <p class="slide-sub">전통과 문화의 공간</p>
+        <h1 class="slide-title">시가문화촌</h1>
+        <p class="slide-desc">조선시대 대표 정자들을 실물 크기로 재현한<br>전통 문화의 향기를 만나보세요</p>
+        <a href="pages/cultural-village.html" class="btn-primary">시가문화촌 보기</a>
+      </div>
+      <div class="slide-bamboo">
+        <div class="bamboo-forest">
+          <div class="bamboo-col">
+            <div class="bamboo-stalk light" style="height:360px; left:5%; animation-delay:0.2s;"></div>
+            <div class="bamboo-stalk light" style="height:300px; left:18%; animation-delay:0.5s;"></div>
+            <div class="bamboo-stalk light" style="height:390px; left:32%; animation-delay:0.8s;"></div>
+            <div class="bamboo-stalk light" style="height:330px; left:47%; animation-delay:0.1s;"></div>
+            <div class="bamboo-stalk light" style="height:375px; left:62%; animation-delay:0.4s;"></div>
+            <div class="bamboo-stalk light" style="height:295px; left:76%; animation-delay:0.7s;"></div>
+            <div class="bamboo-stalk light" style="height:355px; left:89%; animation-delay:0s;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 슬라이더 컨트롤 -->
+    <div class="slider-controls">
+      <button class="prev-btn" onclick="changeSlide(-1)">&#10094;</button>
+      <div class="slider-dots">
+        <span class="dot active" onclick="goToSlide(0)"></span>
+        <span class="dot" onclick="goToSlide(1)"></span>
+        <span class="dot" onclick="goToSlide(2)"></span>
+      </div>
+      <button class="next-btn" onclick="changeSlide(1)">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- 빠른 정보 바 -->
+  <div class="quick-info-bar">
+    <div class="container">
+      <div class="quick-info-grid">
+        <div class="quick-info-item">
+          <span class="qi-icon">🕐</span>
+          <div>
+            <strong>운영시간</strong>
+            <p>하절기 09:00~19:00 / 동절기 09:00~18:00</p>
+          </div>
+        </div>
+        <div class="quick-info-item">
+          <span class="qi-icon">🎫</span>
+          <div>
+            <strong>입장료</strong>
+            <p>성인 3,000원 / 중고생 1,500원 / 어린이 1,000원</p>
+          </div>
+        </div>
+        <div class="quick-info-item">
+          <span class="qi-icon">📍</span>
+          <div>
+            <strong>위치</strong>
+            <p>전라남도 담양군 담양읍 죽녹원로 119</p>
+          </div>
+        </div>
+        <div class="quick-info-item">
+          <span class="qi-icon">📞</span>
+          <div>
+            <strong>전화문의</strong>
+            <p>061-380-2680, 2690</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- 죽녹원 소개 섹션 -->
+      <section class="section intro-section">
+        <div class="section-header">
+          <h2 class="section-title">죽녹원 소개</h2>
+          <p class="section-sub">담양의 자연 속 대나무 생태공원</p>
+        </div>
+        <div class="intro-grid">
+          <div class="intro-text">
+            <h3>울창한 대숲 속의 힐링 공간</h3>
+            <p>죽녹원은 전라남도 담양군이 조성한 16만㎡의 울창한 대나무 정원으로, 2003년 5월에 개원하였습니다.</p>
+            <p>한낮에도 볕이 잘 들지 않을 정도로 빼곡한 대숲 사이로 총 2.2km의 산책로가 잘 정비되어 있으며, 인공폭포와 생태전시관, 생태연못, 찻집 등을 갖추고 있습니다.</p>
+            <p>대나무숲은 외부온도보다 4~7℃ 낮아 청량감을 느끼게 해주며, 음이온 발생량이 일반 숲의 10배에 달해 산림욕보다 더 뛰어난 죽림욕을 즐길 수 있습니다.</p>
+            <a href="pages/introduction.html" class="btn-outline">자세히 보기</a>
+          </div>
+          <div class="intro-visual">
+            <div class="bamboo-illustration">
+              <div class="bi-stalks">
+                <div class="bi-stalk s1"></div>
+                <div class="bi-stalk s2"></div>
+                <div class="bi-stalk s3"></div>
+                <div class="bi-stalk s4"></div>
+                <div class="bi-stalk s5"></div>
+              </div>
+              <div class="bi-ground"></div>
+              <div class="bi-text">
+                <div class="bi-stat"><strong>16만㎡</strong><span>규모</span></div>
+                <div class="bi-stat"><strong>2.2km</strong><span>산책로</span></div>
+                <div class="bi-stat"><strong>8가지</strong><span>테마길</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 죽녹원 8길 섹션 -->
+      <section class="section trails-section">
+        <div class="section-header">
+          <h2 class="section-title">죽녹원 8길</h2>
+          <p class="section-sub">8가지 테마로 만나는 특별한 대나무숲 산책로</p>
+        </div>
+        <div class="trails-grid">
+          <div class="trail-card">
+            <div class="trail-number">01</div>
+            <div class="trail-info">
+              <h4>운수대통길</h4>
+              <p>죽녹원 입구에서 시작되는 대표 코스로, 대나무숲의 시원한 기운을 받으며 운이 트이는 길입니다.</p>
+            </div>
+          </div>
+          <div class="trail-card">
+            <div class="trail-number">02</div>
+            <div class="trail-info">
+              <h4>죽마고우길</h4>
+              <p>어린 시절 대나무 말을 타며 함께 놀던 소중한 친구를 떠올리게 하는 정겨운 산책로입니다.</p>
+            </div>
+          </div>
+          <div class="trail-card">
+            <div class="trail-number">03</div>
+            <div class="trail-info">
+              <h4>철학자의 길</h4>
+              <p>고요한 대숲 사이를 걸으며 사색하고 깊은 생각에 잠길 수 있는 명상의 산책로입니다.</p>
+            </div>
+          </div>
+          <div class="trail-card">
+            <div class="trail-number">04</div>
+            <div class="trail-info">
+              <h4>사랑이 변치 않는 길</h4>
+              <p>사시사철 푸른 대나무처럼 변치 않는 사랑을 맹세하는 연인들의 낭만적인 산책로입니다.</p>
+            </div>
+          </div>
+          <div class="trail-card">
+            <div class="trail-number">05</div>
+            <div class="trail-info">
+              <h4>추억의 샛길</h4>
+              <p>옛 추억을 되새기며 그리운 시절의 향수를 느낄 수 있는 소박하고 정감 있는 길입니다.</p>
+            </div>
+          </div>
+          <div class="trail-card">
+            <div class="trail-number">06</div>
+            <div class="trail-info">
+              <h4>성인산 오름길</h4>
+              <p>성인산을 오르며 죽녹원 전체를 조망할 수 있는 탁 트인 전망을 자랑하는 코스입니다.</p>
+            </div>
+          </div>
+          <div class="trail-card">
+            <div class="trail-number">07</div>
+            <div class="trail-info">
+              <h4>사색의 길</h4>
+              <p>깊은 대나무숲 속을 거닐며 자연의 소리에 귀 기울이고 내면을 되돌아보는 사색의 공간입니다.</p>
+            </div>
+          </div>
+          <div class="trail-card">
+            <div class="trail-number">08</div>
+            <div class="trail-info">
+              <h4>선비의 길</h4>
+              <p>조선시대 선비들의 절개와 지조를 상징하는 대나무처럼 곧은 마음으로 걷는 길입니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="section-footer">
+          <a href="pages/trails.html" class="btn-primary">산책로 상세 안내</a>
+        </div>
+      </section>
+
+      <!-- 주요 시설 섹션 -->
+      <section class="section facilities-section">
+        <div class="section-header">
+          <h2 class="section-title">주요 시설</h2>
+          <p class="section-sub">죽녹원에서 만나는 다양한 시설들</p>
+        </div>
+        <div class="facilities-grid">
+          <div class="facility-card">
+            <div class="facility-icon">🏛️</div>
+            <h4>생태전시관</h4>
+            <p>대나무의 생태와 역사, 문화를 체계적으로 소개하는 전시 공간</p>
+          </div>
+          <div class="facility-card">
+            <div class="facility-icon">💧</div>
+            <h4>인공폭포</h4>
+            <p>대나무숲 속에 조성된 시원한 인공폭포로 여름철 인기 명소</p>
+          </div>
+          <div class="facility-card">
+            <div class="facility-icon">🌊</div>
+            <h4>생태연못</h4>
+            <p>다양한 수생식물과 생물이 어우러진 자연 생태 학습 공간</p>
+          </div>
+          <div class="facility-card">
+            <div class="facility-icon">🎭</div>
+            <h4>야외공연장</h4>
+            <p>대나무숲을 배경으로 다채로운 공연과 문화 행사가 열리는 공간</p>
+          </div>
+          <div class="facility-card">
+            <div class="facility-icon">☕</div>
+            <h4>찻집</h4>
+            <p>대숲의 정취 속에서 전통차를 즐길 수 있는 휴식 공간</p>
+          </div>
+          <div class="facility-card">
+            <div class="facility-icon">🏮</div>
+            <h4>야간조명</h4>
+            <p>밤에도 대숲을 즐길 수 있도록 조성된 아름다운 조명 시설</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 메인 배너 2분할 -->
+      <section class="section banner-split">
+        <div class="banner-card" style="background: linear-gradient(135deg, #1a3d1a, #2d6a2d);">
+          <div class="banner-card-content">
+            <h3>시가문화촌</h3>
+            <p>담양을 대표하는 조선시대 정자들을 실물 크기로 재현한 전통문화 체험 공간</p>
+            <a href="pages/cultural-village.html" class="btn-white">자세히 보기</a>
+          </div>
+          <div class="banner-deco">🏯</div>
+        </div>
+        <div class="banner-card" style="background: linear-gradient(135deg, #2a4a1a, #4a7a2a);">
+          <div class="banner-card-content">
+            <h3>한옥숙박</h3>
+            <p>죽녹원 내 전통 한옥에서 하룻밤 머물며 대나무숲의 정취를 온전히 즐겨보세요</p>
+            <a href="pages/hanok.html" class="btn-white">예약하기</a>
+          </div>
+          <div class="banner-deco">🏠</div>
+        </div>
+      </section>
+
+      <!-- 공지사항 + 갤러리 섹션 -->
+      <section class="section notice-gallery-section">
+        <div class="notice-gallery-grid">
+          <!-- 공지사항 -->
+          <div class="notice-box">
+            <div class="box-header">
+              <h3>공지사항</h3>
+              <a href="pages/notice.html" class="more-link">더보기 +</a>
+            </div>
+            <ul class="notice-list">
+              <li>
+                <a href="pages/notice.html">
+                  <span class="notice-badge new">NEW</span>
+                  <span class="notice-title">2024년 죽녹원 야간개장 안내</span>
+                  <span class="notice-date">2024.05.01</span>
+                </a>
+              </li>
+              <li>
+                <a href="pages/notice.html">
+                  <span class="notice-badge">공지</span>
+                  <span class="notice-title">봄철 관람객 증가에 따른 주차 안내</span>
+                  <span class="notice-date">2024.04.15</span>
+                </a>
+              </li>
+              <li>
+                <a href="pages/notice.html">
+                  <span class="notice-badge">공지</span>
+                  <span class="notice-title">단체 관람 사전 예약 신청 안내</span>
+                  <span class="notice-date">2024.03.20</span>
+                </a>
+              </li>
+              <li>
+                <a href="pages/notice.html">
+                  <span class="notice-badge">공지</span>
+                  <span class="notice-title">2024년 하절기 운영시간 변경 안내</span>
+                  <span class="notice-date">2024.03.01</span>
+                </a>
+              </li>
+              <li>
+                <a href="pages/notice.html">
+                  <span class="notice-title">시가문화촌 내 편의시설 공사 안내</span>
+                  <span class="notice-date">2024.02.10</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 포토 갤러리 -->
+          <div class="gallery-box">
+            <div class="box-header">
+              <h3>포토 갤러리</h3>
+              <a href="pages/notice.html#gallery" class="more-link">더보기 +</a>
+            </div>
+            <div class="gallery-grid">
+              <div class="gallery-item" style="background: linear-gradient(135deg, #1a4d1a, #2d7a2d);">
+                <span>봄의 죽녹원</span>
+              </div>
+              <div class="gallery-item" style="background: linear-gradient(135deg, #0d3d0d, #1a5c1a);">
+                <span>야간 조명</span>
+              </div>
+              <div class="gallery-item" style="background: linear-gradient(135deg, #2a5c1a, #3d8020);">
+                <span>대나무숲길</span>
+              </div>
+              <div class="gallery-item" style="background: linear-gradient(135deg, #163516, #266026);">
+                <span>시가문화촌</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 하단 배너 (관련 사이트) -->
+  <div class="related-sites">
+    <div class="container">
+      <span class="related-label">관련사이트</span>
+      <div class="related-links">
+        <a href="#">담양군청</a>
+        <a href="#">담양 문화관광</a>
+        <a href="#">전남관광</a>
+        <a href="#">한국관광공사</a>
+        <a href="#">담양군 에코센터</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 푸터 -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo-col">
+          <div class="footer-logo">
+            <span class="logo-icon">🎋</span>
+            <div>
+              <strong>담양 죽녹원</strong>
+              <span>Damyang Juknokwon</span>
+            </div>
+          </div>
+          <p class="footer-desc">전라남도 담양군이 조성한 16만㎡의 울창한 대나무 정원으로 2003년 5월 개원하였습니다.</p>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4>죽녹원 안내</h4>
+          <ul>
+            <li><a href="pages/introduction.html">죽녹원 소개</a></li>
+            <li><a href="pages/visitor-info.html">이용안내</a></li>
+            <li><a href="pages/trails.html">죽녹원 8길</a></li>
+            <li><a href="pages/visitor-info.html#facilities">시설안내</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4>문화 & 숙박</h4>
+          <ul>
+            <li><a href="pages/cultural-village.html">시가문화촌</a></li>
+            <li><a href="pages/hanok.html">한옥숙박</a></li>
+            <li><a href="pages/hanok.html#reservation">온라인예약</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact-col">
+          <h4>오시는 길</h4>
+          <address>
+            <p>📍 <strong>정문</strong><br>전라남도 담양군 담양읍 죽녹원로 119</p>
+            <p>📍 <strong>후문</strong><br>전라남도 담양군 담양읍 죽향문화로 363</p>
+            <p>📞 061-380-2680, 2690</p>
+          </address>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-links">
+          <a href="#">개인정보처리방침</a>
+          <a href="#">저작권정책</a>
+          <a href="#">이메일무단수집거부</a>
+          <a href="#">사이트맵</a>
+        </div>
+        <p class="copyright">Copyright © 담양군청 죽녹원. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

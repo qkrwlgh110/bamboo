@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>죽녹원 8길 - 담양 죽녹원</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    .trails-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 24px;
+    }
+
+    .trail-detail-card {
+      background: white;
+      border: 1px solid var(--green-border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+
+    .trail-detail-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .trail-card-header {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-main));
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .trail-num-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .trail-card-title {
+      color: white;
+    }
+
+    .trail-card-title h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .trail-card-title span {
+      font-size: 12px;
+      color: rgba(255,255,255,0.65);
+    }
+
+    .trail-card-body {
+      padding: 20px 24px;
+    }
+
+    .trail-card-body p {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .trail-meta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .trail-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-light);
+      background: var(--bg-light);
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+
+    .trail-map-banner {
+      background: linear-gradient(135deg, #0a2a0a, #1e5c1e);
+      border-radius: 10px;
+      padding: 40px;
+      margin-bottom: 32px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .trail-map-info h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .trail-map-info p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.7;
+      max-width: 480px;
+    }
+
+    .trail-stats {
+      display: flex;
+      gap: 24px;
+      flex-shrink: 0;
+    }
+
+    .trail-stat {
+      text-align: center;
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+    }
+
+    .trail-stat strong {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--gold-light);
+      line-height: 1.2;
+    }
+
+    .trail-stat span {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 4px;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .trails-detail-grid { grid-template-columns: 1fr; }
+      .trail-map-banner { flex-direction: column; }
+      .trail-stats { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container">
+      <ul class="top-links">
+        <li><a href="#">담양군청</a></li>
+        <li><a href="#">열린군수실</a></li>
+        <li><a href="#">담양군의회</a></li>
+        <li><a href="#">문화관광</a></li>
+        <li><a href="#">통합예약</a></li>
+        <li><a href="#">보건소</a></li>
+      </ul>
+      <ul class="top-utils">
+        <li><a href="#">로그인</a></li>
+        <li><a href="#">회원가입</a></li>
+        <li><a href="#" class="lang-btn">English</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">
+          <a href="../index.html">
+            <span class="logo-icon">🎋</span>
+            <div class="logo-text">
+              <span class="logo-main">담양 죽녹원</span>
+              <span class="logo-sub">Damyang Juknokwon</span>
+            </div>
+          </a>
+        </div>
+        <nav class="main-nav">
+          <ul class="nav-list">
+            <li class="nav-item has-dropdown">
+              <a href="introduction.html">죽녹원소개</a>
+              <ul class="dropdown">
+                <li><a href="introduction.html">죽녹원 소개</a></li>
+                <li><a href="introduction.html#history">연혁</a></li>
+                <li><a href="introduction.html#map">오시는 길</a></li>
+              </ul>
+            </li>
+            <li class="nav-item has-dropdown active">
+              <a href="visitor-info.html">관람안내</a>
+              <ul class="dropdown">
+                <li><a href="visitor-info.html">이용안내</a></li>
+                <li><a href="trails.html">죽녹원 8길</a></li>
+                <li><a href="visitor-info.html#facilities">시설안내</a></li>
+              </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+              <a href="cultural-village.html">시가문화촌</a>
+              <ul class="dropdown">
+                <li><a href="cultural-village.html">시가문화촌 소개</a></li>
+                <li><a href="cultural-village.html#pavilions">정자 안내</a></li>
+              </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+              <a href="hanok.html">한옥숙박</a>
+              <ul class="dropdown">
+                <li><a href="hanok.html">객실정보</a></li>
+                <li><a href="hanok.html#reservation">온라인예약</a></li>
+              </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+              <a href="notice.html">알림마당</a>
+              <ul class="dropdown">
+                <li><a href="notice.html">공지사항</a></li>
+                <li><a href="notice.html#gallery">갤러리</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="introduction.html">죽녹원소개</a></li>
+      <li><a href="visitor-info.html">관람안내</a></li>
+      <li><a href="trails.html">죽녹원 8길</a></li>
+      <li><a href="cultural-village.html">시가문화촌</a></li>
+      <li><a href="hanok.html">한옥숙박</a></li>
+      <li><a href="notice.html">알림마당</a></li>
+    </ul>
+  </div>
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="page-hero-content">
+        <div class="breadcrumb">
+          <a href="../index.html">홈</a>
+          <span>›</span>
+          <a href="visitor-info.html">관람안내</a>
+          <span>›</span>
+          <span>죽녹원 8길</span>
+        </div>
+        <h1>죽녹원 8길</h1>
+        <p>8가지 테마의 대나무숲 산책로를 거닐며 죽림욕을 즐기세요</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-body">
+    <div class="container">
+      <div class="page-layout">
+
+        <nav class="side-nav">
+          <div class="side-nav-title">관람안내</div>
+          <ul>
+            <li><a href="visitor-info.html">이용안내</a></li>
+            <li class="active"><a href="trails.html">죽녹원 8길</a></li>
+            <li><a href="visitor-info.html#facilities">시설안내</a></li>
+          </ul>
+        </nav>
+
+        <div class="content-area">
+          <h2>죽녹원 8길</h2>
+
+          <div class="trail-map-banner">
+            <div class="trail-map-info">
+              <h3>대나무숲 속 8가지 테마길</h3>
+              <p>
+                죽녹원에는 총 2.2km에 달하는 8가지 테마의 산책로가 조성되어 있습니다.
+                운수대통길, 죽마고우길, 철학자의 길 등 저마다 개성 있는 테마로 구성된 산책로를
+                따라 걸으며 대나무숲의 청량하고 신비로운 분위기를 만끽해보세요.
+              </p>
+            </div>
+            <div class="trail-stats">
+              <div class="trail-stat">
+                <strong>2.2km</strong>
+                <span>총 산책로</span>
+              </div>
+              <div class="trail-stat">
+                <strong>8가지</strong>
+                <span>테마길</span>
+              </div>
+              <div class="trail-stat">
+                <strong>60~120분</strong>
+                <span>소요 시간</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="highlight-box">
+            <p>🌿 대나무숲은 사시사철 푸르지만 봄·여름·가을·겨울 각 계절마다 그 나름의 매력을 간직하고 있습니다. 어느 계절에 오셔도 색다른 죽녹원의 모습을 만나실 수 있습니다.</p>
+          </div>
+
+          <div class="trails-detail-grid">
+
+            <div class="trail-detail-card">
+              <div class="trail-card-header">
+                <div class="trail-num-badge">01</div>
+                <div class="trail-card-title">
+                  <h3>운수대통길</h3>
+                  <span>죽녹원을 대표하는 첫 번째 테마길</span>
+                </div>
+              </div>
+              <div class="trail-card-body">
+                <p>죽녹원 입구에서 시작되는 대표 코스로, 울창한 대나무숲의 시원한 기운을 받으며 운이 트이는 길입니다. '운수대통'이라는 이름처럼 이 길을 걸으면 좋은 운이 찾아온다고 전해집니다.</p>
+                <div class="trail-meta">
+                  <div class="trail-meta-item">⏱ 약 15분</div>
+                  <div class="trail-meta-item">📏 350m</div>
+                  <div class="trail-meta-item">⭐ 추천 코스</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="trail-detail-card">
+              <div class="trail-card-header">
+                <div class="trail-num-badge">02</div>
+                <div class="trail-card-title">
+                  <h3>죽마고우길</h3>
+                  <span>어린 시절의 추억을 되새기는 길</span>
+                </div>
+              </div>
+              <div class="trail-card-body">
+                <p>어린 시절 대나무 말을 타며 함께 놀던 소중한 친구를 떠올리게 하는 정겨운 산책로입니다. '죽마고우'란 어릴 때부터 함께 자란 친한 친구를 뜻하는 말로, 오랜 친구와 함께 걷기 좋은 길입니다.</p>
+                <div class="trail-meta">
+                  <div class="trail-meta-item">⏱ 약 20분</div>
+                  <div class="trail-meta-item">📏 400m</div>
+                  <div class="trail-meta-item">👫 연인·친구</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="trail-detail-card">
+              <div class="trail-card-header">
+                <div class="trail-num-badge">03</div>
+                <div class="trail-card-title">
+                  <h3>철학자의 길</h3>
+                  <span>사색과 명상을 위한 고요한 길</span>
+                </div>
+              </div>
+              <div class="trail-card-body">
+                <p>고요한 대숲 사이를 걸으며 깊은 사색에 잠길 수 있는 명상의 산책로입니다. 일본 교토의 '철학자의 길'에서 이름을 따왔으며, 혼자만의 시간을 갖기에 가장 좋은 코스입니다.</p>
+                <div class="trail-meta">
+                  <div class="trail-meta-item">⏱ 약 25분</div>
+                  <div class="trail-meta-item">📏 500m</div>
+                  <div class="trail-meta-item">🧘 명상 추천</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="trail-detail-card">
+              <div class="trail-card-header">
+                <div class="trail-num-badge">04</div>
+                <div class="trail-card-title">
+                  <h3>사랑이 변치 않는 길</h3>
+                  <span>연인들을 위한 낭만적인 산책로</span>
+                </div>
+              </div>
+              <div class="trail-card-body">
+                <p>사시사철 변하지 않고 푸르른 대나무처럼 영원히 변치 않는 사랑을 맹세하는 연인들의 낭만적인 산책로입니다. 연인과 함께 손을 잡고 걸으며 사랑을 확인해보세요.</p>
+                <div class="trail-meta">
+                  <div class="trail-meta-item">⏱ 약 20분</div>
+                  <div class="trail-meta-item">📏 380m</div>
+                  <div class="trail-meta-item">💑 커플 추천</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="trail-detail-card">
+              <div class="trail-card-header">
+                <div class="trail-num-badge">05</div>
+                <div class="trail-card-title">
+                  <h3>추억의 샛길</h3>
+                  <span>그리운 시절의 향수를 느끼는 길</span>
+                </div>
+              </div>
+              <div class="trail-card-body">
+                <p>옛 추억을 되새기며 그리운 시절의 향수를 느낄 수 있는 소박하고 정감 있는 길입니다. 좁은 대숲 샛길을 따라 걷다 보면 어린 시절 시골길을 걷던 기억이 새록새록 떠오릅니다.</p>
+                <div class="trail-meta">
+                  <div class="trail-meta-item">⏱ 약 10분</div>
+                  <div class="trail-meta-item">📏 200m</div>
+                  <div class="trail-meta-item">🌿 좁은 오솔길</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="trail-detail-card">
+              <div class="trail-card-header">
+                <div class="trail-num-badge">06</div>
+                <div class="trail-card-title">
+                  <h3>성인산 오름길</h3>
+                  <span>죽녹원 전체를 조망하는 전망 코스</span>
+                </div>
+              </div>
+              <div class="trail-card-body">
+                <p>성인산을 오르며 죽녹원 전체와 담양 읍내를 조망할 수 있는 탁 트인 전망 코스입니다. 정상에서 바라보는 광활한 대나무숲의 경관은 방문객들이 꼽는 최고의 절경입니다.</p>
+                <div class="trail-meta">
+                  <div class="trail-meta-item">⏱ 약 30분</div>
+                  <div class="trail-meta-item">📏 600m</div>
+                  <div class="trail-meta-item">⛰ 경사 있음</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="trail-detail-card">
+              <div class="trail-card-header">
+                <div class="trail-num-badge">07</div>
+                <div class="trail-card-title">
+                  <h3>사색의 길</h3>
+                  <span>자연의 소리에 귀 기울이는 힐링 코스</span>
+                </div>
+              </div>
+              <div class="trail-card-body">
+                <p>깊은 대나무숲 속을 거닐며 자연의 소리에 귀 기울이고 내면을 되돌아볼 수 있는 사색의 공간입니다. 대나무가 바람에 흔들리는 '사각사각' 소리가 이 길의 특별한 매력입니다.</p>
+                <div class="trail-meta">
+                  <div class="trail-meta-item">⏱ 약 20분</div>
+                  <div class="trail-meta-item">📏 380m</div>
+                  <div class="trail-meta-item">🎵 자연의 소리</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="trail-detail-card">
+              <div class="trail-card-header">
+                <div class="trail-num-badge">08</div>
+                <div class="trail-card-title">
+                  <h3>선비의 길</h3>
+                  <span>절개와 지조를 되새기는 품격 있는 길</span>
+                </div>
+              </div>
+              <div class="trail-card-body">
+                <p>조선시대 선비들의 절개와 지조를 상징하는 대나무처럼 곧은 마음으로 걷는 길입니다. 대나무의 고장 담양에서 선비 문화를 되새기며 품격 있는 산책을 즐겨보세요.</p>
+                <div class="trail-meta">
+                  <div class="trail-meta-item">⏱ 약 20분</div>
+                  <div class="trail-meta-item">📏 370m</div>
+                  <div class="trail-meta-item">🎎 역사·문화</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="highlight-box" style="margin-top:32px;">
+            <p>
+              ℹ️ <strong>이용 안내:</strong> 모든 산책로는 무료로 이용 가능합니다 (죽녹원 입장 후).
+              야간에도 조명을 통해 산책이 가능하며, 운영 시간 내에 이용하실 수 있습니다.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="related-sites">
+    <div class="container">
+      <span class="related-label">관련사이트</span>
+      <div class="related-links">
+        <a href="#">담양군청</a>
+        <a href="#">담양 문화관광</a>
+        <a href="#">전남관광</a>
+        <a href="#">한국관광공사</a>
+        <a href="#">담양군 에코센터</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo-col">
+          <div class="footer-logo">
+            <span class="logo-icon">🎋</span>
+            <div>
+              <strong>담양 죽녹원</strong>
+              <span>Damyang Juknokwon</span>
+            </div>
+          </div>
+          <p class="footer-desc">전라남도 담양군이 조성한 16만㎡의 울창한 대나무 정원으로 2003년 5월 개원하였습니다.</p>
+        </div>
+        <div class="footer-nav-col">
+          <h4>죽녹원 안내</h4>
+          <ul>
+            <li><a href="introduction.html">죽녹원 소개</a></li>
+            <li><a href="visitor-info.html">이용안내</a></li>
+            <li><a href="trails.html">죽녹원 8길</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <h4>문화 &amp; 숙박</h4>
+          <ul>
+            <li><a href="cultural-village.html">시가문화촌</a></li>
+            <li><a href="hanok.html">한옥숙박</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact-col">
+          <h4>오시는 길</h4>
+          <address>
+            <p>📍 <strong>정문</strong><br>전라남도 담양군 담양읍 죽녹원로 119</p>
+            <p>📞 061-380-2680, 2690</p>
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-links">
+          <a href="#">개인정보처리방침</a>
+          <a href="#">저작권정책</a>
+          <a href="#">이메일무단수집거부</a>
+          <a href="#">사이트맵</a>
+        </div>
+        <p class="copyright">Copyright © 담양군청 죽녹원. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
